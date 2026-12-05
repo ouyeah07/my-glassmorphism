@@ -1,0 +1,8 @@
+---
+import fs from 'node:fs';
+const { name } = Astro.props;
+const svg = fs.readFileSync(`node_modules/lucide-static/icons/${name}.svg`, 'utf8')
+  .replace(/<!--[\s\S]*?-->/g, '').replace(/ class="[^"]*"/, ' class="ico"')
+  .replace(/ width="24"/, '').replace(/ height="24"/, '');
+---
+<Fragment set:html={svg} />
